@@ -1,0 +1,46 @@
+<section class="issue-view-page">
+  <div class="page-header">
+    <div>
+      <h2>Issued Products</h2>
+      <p>Review all previously issued products and their issue details.</p>
+    </div>
+    <button type="button" class="close-button" aria-label="Back to products" (click)="goBack()">×</button>
+  </div>
+
+  <div *ngIf="loading" class="table-state">Loading issued product history...</div>
+  <div *ngIf="!loading && errorMessage" class="table-state error">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && !errorMessage && issuedHistory.length; else emptyState" class="issue-table-card">
+    <table class="issue-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Type</th>
+          <th>Available</th>
+          <th>Issued Qty</th>
+          <th>Notes</th>
+          <th>Issued At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let issue of issuedHistory">
+          <td>{{ issue.product_name || '-' }}</td>
+          <td>{{ issue.product_type || '-' }}</td>
+          <td>{{ issue.balance_quantity ?? '-' }}</td>
+          <td>{{ issue.issued_quantity ?? '-' }}</td>
+          <td>{{ issue.notes || 'No notes' }}</td>
+          <td>{{ formattedIssueDate(issue.issued_at) }}</td>
+           <!-- <td>{{ issue.issued_at }}</td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <h3>No issued products found.</h3>
+      <p>Use the Issue Product page to add a record of a product issue.</p>
+      <button class="secondary-button" type="button" (click)="goBack()">Back to Products</button>
+    </div>
+  </ng-template>
+</section>

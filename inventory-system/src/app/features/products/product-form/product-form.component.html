@@ -1,0 +1,98 @@
+<form class="product-form" #productForm="ngForm" (ngSubmit)="saveProduct(productForm)">
+  <div class="form-header">
+    <div>
+      <h2>Add New Product</h2>
+      <p>Enter your product details and save to inventory.</p>
+    </div>
+    <button type="button" class="close-button" aria-label="Go back" (click)="goBack()">×</button>
+  </div>
+
+  <div class="form-field">
+    <label for="product-type">Product Type</label>
+    <select
+      id="product-type"
+      [(ngModel)]="product.type"
+      name="type"
+      #typeModel="ngModel"
+      required>
+      <option [ngValue]="''" disabled>Select product type</option>
+      <option *ngFor="let type of productTypes" [value]="type">
+        {{ type }}
+      </option>
+    </select>
+    <small class="field-error" *ngIf="typeModel.invalid && (typeModel.touched || productForm.submitted)">
+      Product type is required.
+    </small>
+  </div>
+
+
+
+  <div class="form-field">
+    <label for="product-name">Product Name</label>
+    <input
+      id="product-name"
+      type="text"
+      [(ngModel)]="product.name"
+      name="name"
+      #nameModel="ngModel"
+      placeholder="Enter product name"
+      required>
+    <small class="field-error" *ngIf="nameModel.invalid && (nameModel.touched || productForm.submitted)">
+      Product name is required.
+    </small>
+  </div>
+
+    <div class="form-field">
+    <label for="product-unit">Unit</label>
+    <select
+      id="product-unit"
+      [(ngModel)]="product.unit"
+      name="unit"
+      #unitModel="ngModel"
+      required>
+      <option [ngValue]="''" disabled>Select unit</option>
+      <option *ngFor="let unit of units" [value]="unit">
+        {{ unit }}
+      </option>
+    </select>
+    <small class="field-error" *ngIf="unitModel.invalid && (unitModel.touched || productForm.submitted)">
+      Unit is required.
+    </small>
+  </div>
+  
+  <div class="form-row">
+    <div class="form-field half-width">
+      <label for="product-price">Price</label>
+      <input
+        id="product-price"
+        type="number"
+        [(ngModel)]="product.price"
+        name="price"
+        #priceModel="ngModel"
+        placeholder="₹0.00"
+        required>
+      <small class="field-error" *ngIf="priceModel.invalid && (priceModel.touched || productForm.submitted)">
+        Price is required.
+      </small>
+    </div>
+
+    <div class="form-field half-width">
+      <label for="product-quantity">Quantity</label>
+      <input
+        id="product-quantity"
+        type="number"
+        [(ngModel)]="product.quantity"
+        name="quantity"
+        #quantityModel="ngModel"
+        placeholder="0"
+        required>
+      <small class="field-error" *ngIf="quantityModel.invalid && (quantityModel.touched || productForm.submitted)">
+        Quantity is required.
+      </small>
+    </div>
+  </div>
+
+  <button type="submit" class="save-button">
+    Save Product
+  </button>
+</form>

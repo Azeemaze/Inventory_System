@@ -1,0 +1,139 @@
+.product-page {
+	display: grid;
+	gap: 1.5rem;
+	padding: 1.5rem;
+}
+
+.product-page__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1rem;
+}
+
+.eyebrow {
+	margin: 0 0 0.35rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: 0.78rem;
+	color: #6b7280;
+}
+
+.product-page h1 {
+	margin: 0;
+	font-size: 2rem;
+	letter-spacing: -0.03em;
+	color: #111827;
+}
+
+.subtitle {
+	margin: 0.5rem 0 0;
+	color: #4b5563;
+	line-height: 1.6;
+}
+
+.product-actions {
+	display: flex;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.add-product-link,
+.action-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.85rem 1.2rem;
+	border-radius: 14px;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.add-product-link {
+	background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+	color: #ffffff;
+	box-shadow: 0 14px 30px rgba(37, 99, 235, 0.16);
+}
+
+.action-link.secondary {
+	background: #fff1f2;
+	color: #b91c1c;
+	border: 1px solid #fecdd3;
+}
+
+.product-table-card {
+	padding: 1.5rem;
+	border-radius: 18px;
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	color: #374151;
+}
+
+.table-state {
+	padding: 1rem 0;
+	color: #4b5563;
+}
+
+.table-state.error {
+	color: #b91c1c;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+.product-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 720px;
+}
+
+.product-table th,
+.product-table td {
+	padding: 0.95rem 1rem;
+	text-align: left;
+	border-bottom: 1px solid #e5e7eb;
+	vertical-align: middle;
+}
+
+.product-table th {
+	font-size: 0.82rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #6b7280;
+	background: #f9fafb;
+}
+
+.product-table tbody tr:hover {
+	background: #f9fafb;
+}
+
+.product-table td strong {
+	color: #111827;
+}
+
+.empty-state {
+	padding: 1rem 0;
+	color: #4b5563;
+}
+
+.empty-state h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.15rem;
+	color: #111827;
+}
+
+.product-grid {
+	min-height: 420px;
+}
+
+@media (max-width: 720px) {
+	.product-page__header {
+		flex-direction: column;
+	}
+
+	.product-table-card {
+		padding: 1rem;
+	}
+}

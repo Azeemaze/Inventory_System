@@ -1,0 +1,73 @@
+<div class="login-page">
+  <section class="login-hero">
+    <div class="brand-mark">IS</div>
+    <p class="eyebrow">Inventory System</p>
+    <h1>Keep stock, sales, and operations in sync.</h1>
+    <p class="hero-copy">
+      A focused workspace for managing products, tracking orders, and acting on low-stock items before they become a problem.
+    </p>
+
+    <div class="hero-points">
+      <div>
+        <strong>Live overview</strong>
+        <span>See what matters without hunting through menus.</span>
+      </div>
+      <div>
+        <strong>Fast actions</strong>
+        <span>Add products, review activity, and move on quickly.</span>
+      </div>
+      <div>
+        <strong>Inventory clarity</strong>
+        <span>Catch low stock early and keep the business moving.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <form class="login-card" (ngSubmit)="login()">
+      <div class="panel-header">
+        <p class="eyebrow">Welcome back</p>
+        <h2>Sign in to continue</h2>
+        <p class="panel-copy">Use your account credentials to access the dashboard.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          placeholder="Enter your username"
+          [(ngModel)]="username"
+          name="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter your password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </div>
+
+      <div class="form-meta">
+        <label class="remember-me">
+          <input type="checkbox" />
+          <span>Remember me</span>
+        </label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <p class="footer-note">
+        Secure access for your inventory and order management workspace.
+      </p>
+    </form>
+  </section>
+</div>

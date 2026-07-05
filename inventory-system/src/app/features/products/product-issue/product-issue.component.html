@@ -1,0 +1,65 @@
+<form class="product-form" #formRef="ngForm" (ngSubmit)="issueProduct(formRef)">
+  <div class="form-header">
+    <div>
+      <h2>Issue Product</h2>
+      <p>Reduce stock for an item that has been dispatched or used.</p>
+    </div>
+    <button type="button" class="close-button" aria-label="Go back" (click)="goBack()">×</button>
+  </div>
+
+  <div class="form-field">
+    <label for="product-name">Product</label>
+    <select
+      id="product-name"
+      [(ngModel)]="issueForm.productName"
+      name="productName"
+      #productNameModel="ngModel"
+      required
+      (change)="onProductChange()">
+      <option value="" disabled>Select product</option>
+      <option *ngFor="let product of products" [value]="product.product_name">
+        {{ product.product_name }} ({{ product.product_quantity ?? 0 }} {{ product.product_unit ?? '' }})
+      </option>
+    </select>
+    <small class="field-error" *ngIf="productNameModel.invalid && (productNameModel.touched || formRef.submitted)">
+      Please select a product.
+    </small>
+  </div>
+
+  <div class="form-field" *ngIf="selectedProduct">
+    <label>Available stock</label>
+    <div class="stock-pill">
+      {{ selectedProduct.product_quantity ?? 0 }} {{ selectedProduct.product_unit ?? '' }}
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="issue-quantity">Issue quantity</label>
+    <input
+      id="issue-quantity"
+      type="number"
+      [(ngModel)]="issueForm.quantity"
+      name="quantity"
+      #quantityModel="ngModel"
+      min="1"
+      required>
+    <small class="field-error" *ngIf="quantityModel.invalid && (quantityModel.touched || formRef.submitted)">
+      Quantity is required.
+    </small>
+  </div>
+
+  <div class="form-field">
+    <label for="notes">Notes</label>
+    <textarea
+      id="notes"
+      rows="3"
+      [(ngModel)]="issueForm.notes"
+      name="notes"
+      placeholder="Optional notes about this issue"></textarea>
+  </div>
+
+  <div class="form-state" *ngIf="loading">Loading products...</div>
+  <div class="form-state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+  <button type="submit" class="save-button" [disabled]="loading">Issue Product</button>
+</form>

@@ -1,0 +1,21 @@
+# Node.js
+inventory-server/node_modules/
+inventory-system/node_modules/
+
+# Angular build
+inventory-system/dist/
+inventory-system/.angular/
+
+# Environment files
+inventory-server/.env
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

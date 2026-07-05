@@ -1,0 +1,40 @@
+<section class="product-page">
+	<div class="product-page__header">
+		<div>
+			<p class="eyebrow">Products</p>
+			<h1>Saved products</h1>
+			<p class="subtitle">View product type, name, quantity, unit, and price in one place.</p>
+		</div>
+
+		<div class="product-actions">
+			<a routerLink="/products/issue" class="action-link secondary">Issue Product</a>
+			<a routerLink="/products/add" class="add-product-link">Add Product</a>
+		</div>
+	</div>
+
+	<div class="product-table-card">
+		<div class="table-state" *ngIf="loading">Loading saved products...</div>
+		<div class="table-state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+		<div *ngIf="!loading && !errorMessage">
+			<div class="product-grid" *ngIf="products.length; else emptyProducts">
+				<ag-grid-angular
+					style="width: 100%; height: 520px;"
+					class="ag-theme-alpine"
+					[rowData]="rowData"
+					[columnDefs]="columnDefs"
+					[defaultColDef]="defaultColDef"
+					[animateRows]="true"
+					[rowSelection]="rowSelection">
+				</ag-grid-angular>
+			</div>
+
+			<ng-template #emptyProducts>
+				<div class="empty-state">
+					<h2>No saved products yet.</h2>
+					<p>Use Add Product to create the first item in your catalog.</p>
+				</div>
+			</ng-template>
+		</div>
+	</div>
+</section>

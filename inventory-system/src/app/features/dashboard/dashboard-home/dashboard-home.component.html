@@ -1,0 +1,166 @@
+<div class="dashboard-shell">
+  <section class="hero-card">
+    <div class="hero-copy">
+      <p class="eyebrow">Inventory control center</p>
+      <h1>Run stock, orders, and revenue from one clear view.</h1>
+      <p class="hero-text">
+        Keep tabs on product movement, surface restock risks early, and move faster with the actions you use every day.
+      </p>
+
+      <div class="hero-actions">
+        <button mat-stroked-button color="primary">
+          View Reports
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <span>Products</span>
+        <strong>{{ productCount }}</strong>
+        <small>Tracked in real time</small>
+      </div>
+      <div class="hero-metric accent">
+        <span>Revenue</span>
+        <strong>₹1.5L</strong>
+        <small>+12% this month</small>
+      </div>
+      <div class="hero-metric muted">
+        <span>Low stock</span>
+        <strong>8</strong>
+        <small>Needs attention</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-label="Key performance indicators">
+    <mat-card class="stat-card stat-primary">
+      <p>Products</p>
+      <h2>{{ productCount }}</h2>
+      <span>Catalog items currently available</span>
+    </mat-card>
+
+    <mat-card class="stat-card stat-success">
+      <p>Orders</p>
+      <h2>85</h2>
+      <span>Orders processed this week</span>
+    </mat-card>
+
+    <mat-card class="stat-card stat-warning">
+      <p>Revenue</p>
+      <h2>₹1,50,000</h2>
+      <span>Monthly sales performance</span>
+    </mat-card>
+
+    <mat-card class="stat-card stat-danger">
+      <p>Low stock</p>
+      <h2>8</h2>
+      <span>Items ready for restock</span>
+    </mat-card>
+  </section>
+
+  <section class="content-grid">
+    <mat-card class="panel-card chart-card">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">Sales overview</p>
+          <h3>Momentum across the current month</h3>
+        </div>
+        <span class="panel-chip positive">+12% vs last month</span>
+      </div>
+
+      <div class="chart-placeholder" aria-label="Sales summary placeholder">
+        <div class="chart-bars">
+          <span style="height: 40%"></span>
+          <span style="height: 66%"></span>
+          <span style="height: 52%"></span>
+          <span style="height: 82%"></span>
+          <span style="height: 58%"></span>
+          <span style="height: 92%"></span>
+        </div>
+        <div class="chart-copy">
+          <strong>₹24.8L</strong>
+          <span>Total sales projected</span>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="panel-card alert-card">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">Low stock alerts</p>
+          <h3>Items that need attention</h3>
+        </div>
+        <span class="panel-chip warning">Action required</span>
+      </div>
+
+      <mat-list class="alert-list">
+        <mat-list-item>
+          <span class="alert-dot"></span>
+          <div class="alert-item">
+            <strong>Rice</strong>
+            <span>5 left in stock</span>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <span class="alert-dot"></span>
+          <div class="alert-item">
+            <strong>Milk</strong>
+            <span>3 left in stock</span>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <span class="alert-dot"></span>
+          <div class="alert-item">
+            <strong>Sugar</strong>
+            <span>2 left in stock</span>
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+  </section>
+
+  <mat-card class="panel-card table-card">
+    <div class="panel-header">
+      <div>
+        <p class="panel-eyebrow">Recent orders</p>
+        <h3>Latest customer activity</h3>
+      </div>
+      <span class="panel-chip neutral">2 pending</span>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ORD001</td>
+          <td>John</td>
+          <td>₹1200</td>
+          <td><span class="status-pill delivered">Delivered</span></td>
+        </tr>
+        <tr>
+          <td>ORD002</td>
+          <td>David</td>
+          <td>₹850</td>
+          <td><span class="status-pill pending">Pending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </mat-card>
+
+  <section class="action-bar" aria-label="Quick actions">
+    <button mat-stroked-button color="primary">
+      New Order
+    </button>
+    <button mat-stroked-button>
+      Reports
+    </button>
+  </section>
+</div>
