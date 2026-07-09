@@ -33,6 +33,16 @@
       <span>View Issued Issue</span>
     </a>
 
+    <a routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
+      <span class="icon">👥</span>
+      <span>User List</span>
+    </a>
+
+    <a routerLink="/users/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
+      <span class="icon">👤</span>
+      <span>Add User</span>
+    </a>
+
     <button type="button" class="menu-item danger" (click)="logout()">
       <span class="icon">⎋</span>
       <span>Logout</span>

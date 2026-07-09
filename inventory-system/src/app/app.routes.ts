@@ -7,6 +7,8 @@ import { ProductListComponent } from './features/products/product-list/product-l
 import { ProductFormComponent } from './features/products/product-form/product-form.component';
 import { ProductIssueComponent } from './features/products/product-issue/product-issue.component';
 import { ProductIssueViewComponent } from './features/products/product-issue-view/product-issue-view.component';
+import { UserFormComponent } from './features/users/user-form/user-form.component';
+import { UserListComponent } from './features/users/user-list/user-list.component';
 
 export const routes: Routes = [
     { path: '', component: LoginComponent, pathMatch: 'full' },
@@ -23,6 +25,13 @@ export const routes: Routes = [
                     { path: 'add', component: ProductFormComponent },
                     { path: 'issue', component: ProductIssueComponent },
                     { path: 'issue/view', component: ProductIssueViewComponent }
+                ]
+            },
+            {
+                path: 'users',
+                children: [
+                    { path: '', component: UserListComponent },
+                    { path: 'add', component: UserFormComponent }
                 ]
             },
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
