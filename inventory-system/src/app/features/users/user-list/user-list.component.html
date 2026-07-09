@@ -1,0 +1,41 @@
+<section class="user-page">
+	<div class="user-page__header">
+		<div>
+			<p class="eyebrow">Users</p>
+			<h1>Registered Users</h1>
+			<p class="subtitle">View all user accounts, their designations, and when they were created.</p>
+		</div>
+
+		<div class="user-actions">
+			<a routerLink="/users/add" class="add-user-link">Add User</a>
+		</div>
+	</div>
+
+	<div class="user-table-card">
+		<div class="table-state" *ngIf="loading">Loading users...</div>
+		<div class="table-state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+		<div *ngIf="!loading && !errorMessage">
+			<div class="user-grid" *ngIf="users.length; else emptyUsers">
+				<ag-grid-angular
+					style="width: 100%; height: 520px;"
+					class="ag-theme-alpine"
+					[rowData]="rowData"
+					[columnDefs]="columnDefs"
+					[defaultColDef]="defaultColDef"
+					[animateRows]="true"
+					[rowSelection]="rowSelection">
+				</ag-grid-angular>
+			</div>
+
+			<ng-template #emptyUsers>
+				<div class="empty-state">
+					<div class="empty-icon">👤</div>
+					<h2>No users found</h2>
+					<p>Create a new user account to get started.</p>
+					<a routerLink="/users/add" class="empty-action">Add User</a>
+				</div>
+			</ng-template>
+		</div>
+	</div>
+</section>

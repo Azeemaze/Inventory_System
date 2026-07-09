@@ -1,0 +1,78 @@
+<form class="user-form" #userForm="ngForm" (ngSubmit)="saveUser(userForm)">
+  <div class="form-header">
+    <div>
+      <h2>Create New User</h2>
+      <p>Add a new user account to the system.</p>
+    </div>
+    <button type="button" class="close-button" aria-label="Go back" (click)="goBack()">×</button>
+  </div>
+
+  <div class="form-field">
+    <label for="user-username">Username</label>
+    <div class="input-wrapper">
+      <span class="field-icon">👤</span>
+      <input
+        id="user-username"
+        type="text"
+        [(ngModel)]="user.username"
+        name="username"
+        #usernameModel="ngModel"
+        placeholder="Enter username"
+        autocomplete="off"
+        required
+        minlength="3">
+    </div>
+    <small class="field-error" *ngIf="usernameModel.invalid && (usernameModel.touched || userForm.submitted)">
+      <span *ngIf="usernameModel.errors?.['required']">Username is required.</span>
+      <span *ngIf="usernameModel.errors?.['minlength']">Username must be at least 3 characters.</span>
+    </small>
+  </div>
+
+  <div class="form-field">
+    <label for="user-password">Password</label>
+    <div class="input-wrapper">
+      <span class="field-icon">🔒</span>
+      <input
+        id="user-password"
+        [type]="showPassword ? 'text' : 'password'"
+        [(ngModel)]="user.password"
+        name="password"
+        #passwordModel="ngModel"
+        placeholder="Enter password"
+        autocomplete="new-password"
+        required
+        minlength="4">
+      <button type="button" class="toggle-password" (click)="togglePassword()" aria-label="Toggle password visibility">
+        {{ showPassword ? '🙈' : '👁️' }}
+      </button>
+    </div>
+    <small class="field-error" *ngIf="passwordModel.invalid && (passwordModel.touched || userForm.submitted)">
+      <span *ngIf="passwordModel.errors?.['required']">Password is required.</span>
+      <span *ngIf="passwordModel.errors?.['minlength']">Password must be at least 4 characters.</span>
+    </small>
+  </div>
+
+  <div class="form-field">
+    <label for="user-designation">Designation</label>
+    <div class="input-wrapper">
+      <span class="field-icon">🏷️</span>
+      <select
+        id="user-designation"
+        [(ngModel)]="user.designation"
+        name="designation"
+        #designationModel="ngModel"
+        required>
+        <option [ngValue]="''" disabled>Select designation</option>
+        <option *ngFor="let d of designations" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+    <small class="field-error" *ngIf="designationModel.invalid && (designationModel.touched || userForm.submitted)">
+      Designation is required.
+    </small>
+  </div>
+
+  <button type="submit" class="save-button">
+    <span class="btn-icon">＋</span>
+    Create User
+  </button>
+</form>
