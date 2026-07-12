@@ -32,8 +32,6 @@ export class LoginComponent {
   this.auth.login(this.username, this.password)
     .subscribe({
       next: (response) => {
-        // console.log("response",response.token)
-        localStorage.setItem('token', response.token);
         this.toastr.success(
           'Successfully logged in',
           'Success'

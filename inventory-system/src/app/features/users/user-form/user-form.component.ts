@@ -44,7 +44,7 @@ export class UserFormComponent {
       .subscribe({
         next: () => {
           this.toastr.success('User created successfully.', 'Success');
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/users']);
         },
         error: (err) => {
           console.error(err);
@@ -57,6 +57,6 @@ export class UserFormComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/dashboard']);
+    this.router.navigate(['/users']);
   }
 }

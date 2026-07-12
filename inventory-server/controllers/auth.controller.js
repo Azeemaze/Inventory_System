@@ -37,7 +37,8 @@ exports.login = async (req, res) => {
 
     res.json({
       token,
-      username: user.username
+      username: user.username,
+      designation: user.designation
     });
 
   } catch (err) {

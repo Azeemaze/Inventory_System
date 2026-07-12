@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" *ngIf="isAuthenticated$ | async">
   <div class="brand">
     <div class="brand-mark">IS</div>
     <div>
@@ -8,39 +8,16 @@
   </div>
 
   <nav class="menu" aria-label="Sidebar menu">
-    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">⌂</span>
-      <span>Dashboard</span>
-    </a>
-
-    <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">▣</span>
-      <span>Product List</span>
-    </a>
-
-    <a routerLink="/products/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item highlight">
-      <span class="icon">＋</span>
-      <span>Add Product</span>
-    </a>
-
-    <a routerLink="/products/issue" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">⇣</span>
-      <span>Issue Product</span>
-    </a>
-
-    <a routerLink="/products/issue/view" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">👁️</span>
-      <span>View Issued Issue</span>
-    </a>
-
-    <a routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">👥</span>
-      <span>User List</span>
-    </a>
-
-    <a routerLink="/users/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
-      <span class="icon">👤</span>
-      <span>Add User</span>
+    <a
+      *ngFor="let item of visibleMenuItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="menu-item"
+      [class.highlight]="item.highlight"
+    >
+      <span class="icon">{{ item.icon }}</span>
+      <span>{{ item.label }}</span>
     </a>
 
     <button type="button" class="menu-item danger" (click)="logout()">
