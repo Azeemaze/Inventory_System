@@ -24,12 +24,13 @@ export class SidebarComponent {
 
   readonly menuItems: SidebarMenuItem[] = [
     { key: 'dashboard', route: '/dashboard', label: 'Dashboard', icon: '⌂' },
-    { key: 'products', route: '/products', label: 'Product List', icon: '▣' },
     { key: 'products:add', route: '/products/add', label: 'Add Product', icon: '＋', highlight: true },
+    { key: 'products', route: '/products', label: 'Product List', icon: '▣' },
     { key: 'products:issue', route: '/products/issue', label: 'Issue Product', icon: '⇣' },
-    { key: 'products:issue:view', route: '/products/issue/view', label: 'View Issued Issue', icon: '👁️' },
-    { key: 'users', route: '/users', label: 'User Configuration', icon: '👥' },
-    { key: 'users:add', route: '/users/add', label: 'Add User', icon: '👤' }
+    { key: 'products:issue:view', route: '/products/issue/view', label: 'View Issue', icon: '👁️' },
+    { key: 'users:add', route: '/users/add', label: 'Add User', icon: '👤' },
+    { key: 'users', route: '/users', label: 'User Configuration', icon: '👥' }
+    
   ];
 
   constructor(
