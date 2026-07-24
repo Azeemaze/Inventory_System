@@ -99,6 +99,11 @@
 	min-height: 420px;
 }
 
+.grid-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
 /* ── Empty state ── */
 .empty-state {
 	display: flex;
@@ -159,5 +164,13 @@
 
 	.user-table-card {
 		padding: 1rem;
+	}
+
+	.user-grid {
+		min-width: 560px;
+	}
+
+	.user-grid ag-grid-angular {
+		height: clamp(360px, 65vh, 520px) !important;
 	}
 }
