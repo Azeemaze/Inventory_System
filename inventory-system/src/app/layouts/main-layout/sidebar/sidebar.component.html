@@ -1,13 +1,17 @@
-<aside class="sidebar" *ngIf="isAuthenticated$ | async">
+<aside class="sidebar" *ngIf="isAuthenticated$ | async" [class.menu-open]="isMenuOpen">
   <div class="brand">
     <div class="brand-mark">IS</div>
     <div>
       <strong>Inventory System</strong>
       <span>Control center</span>
     </div>
+    <button type="button" class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-controls="primary-navigation">
+      <span aria-hidden="true">{{ isMenuOpen ? '×' : '☰' }}</span>
+      <span class="sr-only">{{ isMenuOpen ? 'Close navigation' : 'Open navigation' }}</span>
+    </button>
   </div>
 
-  <nav class="menu" aria-label="Sidebar menu">
+  <nav id="primary-navigation" class="menu" aria-label="Sidebar menu">
     <a
       *ngFor="let item of visibleMenuItems"
       [routerLink]="item.route"
@@ -15,6 +19,7 @@
       [routerLinkActiveOptions]="{ exact: true }"
       class="menu-item"
       [class.highlight]="item.highlight"
+      (click)="closeMenu()"
     >
       <span class="icon">{{ item.icon }}</span>
       <span>{{ item.label }}</span>

@@ -20,6 +20,7 @@ interface SidebarMenuItem {
 })
 export class SidebarComponent {
   readonly isAuthenticated$ = this.auth.isAuthenticated$;
+  isMenuOpen = false;
 
   readonly menuItems: SidebarMenuItem[] = [
     { key: 'dashboard', route: '/dashboard', label: 'Dashboard', icon: '⌂' },
@@ -44,7 +45,16 @@ export class SidebarComponent {
     this.router.navigate(['/products/add']);
   }
 
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+
   logout(): void {
+    this.closeMenu();
     this.auth.logout();
     this.router.navigate(['/']);
   }

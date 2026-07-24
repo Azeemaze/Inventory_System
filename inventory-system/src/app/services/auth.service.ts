@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 interface AuthUser {
   username: string;
@@ -12,7 +13,8 @@ interface AuthUser {
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:3000/api/auth';
+  // private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = `/auth`;
   private currentUser: AuthUser | null = null;
   private readonly authenticatedSubject = new BehaviorSubject<boolean>(this.hasStoredToken());
 

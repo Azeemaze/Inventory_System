@@ -128,6 +128,11 @@
 	min-height: 420px;
 }
 
+.grid-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 720px) {
 	.product-page__header {
 		flex-direction: column;
@@ -135,5 +140,13 @@
 
 	.product-table-card {
 		padding: 1rem;
+	}
+
+	.product-grid {
+		min-width: 720px;
+	}
+
+	.product-grid ag-grid-angular {
+		height: clamp(360px, 65vh, 520px) !important;
 	}
 }

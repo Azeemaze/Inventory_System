@@ -16,7 +16,8 @@
 		<div class="table-state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
 
 		<div *ngIf="!loading && !errorMessage">
-			<div class="user-grid" *ngIf="users.length; else emptyUsers">
+			<div class="grid-scroll" *ngIf="users.length; else emptyUsers">
+				<div class="user-grid">
 				<ag-grid-angular
 					style="width: 100%; height: 520px;"
 					class="ag-theme-alpine"
@@ -26,6 +27,7 @@
 					[animateRows]="true"
 					[rowSelection]="rowSelection">
 				</ag-grid-angular>
+				</div>
 			</div>
 
 			<ng-template #emptyUsers>

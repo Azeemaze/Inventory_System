@@ -84,3 +84,10 @@
   border-radius: 8px;
   cursor: pointer;
 }
+
+@media (max-width: 640px) {
+  .issue-view-page { padding: 16px; }
+  .page-header { align-items: flex-start; gap: 12px; }
+  .issue-table-card { padding: 10px; }
+  .issue-table { min-width: 720px; }
+}
