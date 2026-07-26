@@ -1,10 +1,10 @@
-# 📦 Inventory Management System
+#  Inventory Management System
 
 A modern **Inventory & Sales Management System** built using **Angular 17**, **Node.js**, **Express.js**, and **Couchbase**. This application helps businesses efficiently manage products, inventory, users, and stock operations through a responsive web interface.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 The Inventory Management System is designed to simplify inventory management by providing an easy-to-use platform for maintaining products, monitoring stock levels, issuing products, and controlling user access through Role-Based Access Control (RBAC).
 
@@ -12,38 +12,41 @@ This project follows a client-server architecture with Angular as the frontend a
 
 ---
 
-## ✨ Features
+##  Features
 
-### 🔐 Authentication
+### Authentication
 - Secure Login
 - Route Guards
 - Session Management
 
-### 📊 Dashboard
+### Dashboard
 - Total Products
 - Total Orders
 - Revenue Overview
 - Low Stock Alerts
 - Dashboard Summary Cards
 
-### 📦 Product Management
+### Product Management
 - Add Product
+- Edit Product
+- Delete Product
 - Product Listing
 - Search & Filter Products
 - Category Management
 
-### 📋 Inventory Management
+### Inventory Management
 - Stock Quantity Tracking
 - Minimum Stock Level
 - Product Issue Module
+- Available Stock Validation
+- Inventory Status Monitoring
 
-### 👥 User Management
+### User Management
 - User Creation
 - Role Assignment
-- Department Management
 - Password Management
 
-### 🛡 Role-Based Access Control (RBAC)
+### Role-Based Access Control (RBAC)
 - Admin
 - Manager
 - Operator
@@ -51,20 +54,20 @@ This project follows a client-server architecture with Angular as the frontend a
 
 Menu access is dynamically controlled based on the assigned user role.
 
-### 🔔 Notifications
+### Notifications
 - Success Messages
 - Error Messages
 - Warning Alerts
 - Toast Notifications
 
-### 📱 Responsive Design
+### Responsive Design
 - Desktop Support
 - Tablet Support
 - Mobile Friendly
 
 ---
 
-# 🛠 Technology Stack
+#  Technology Stack
 
 ## Frontend
 - Angular 17
@@ -87,7 +90,7 @@ Menu access is dynamically controlled based on the assigned user role.
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```
 Inventory_System
@@ -110,7 +113,7 @@ Inventory_System
 
 ---
 
-# 📸 Screenshots
+# Screenshots
 
 > Add screenshots inside the repository under:
 
@@ -127,7 +130,9 @@ assets/screenshots/product-list.png
 assets/screenshots/add-product.png
 ```
 
-# ⚙ Installation
+---
+
+# Installation
 
 ## Clone Repository
 
@@ -175,7 +180,7 @@ http://localhost:3000
 
 ---
 
-# 🏗 Application Architecture
+# Application Architecture
 
 ```
 +----------------------+
@@ -198,7 +203,7 @@ http://localhost:3000
 
 ---
 
-# 📌 Key Features Implemented
+# Key Features Implemented
 
 - Authentication System
 - Dashboard Analytics
@@ -215,7 +220,7 @@ http://localhost:3000
 
 ---
 
-# 🚀 Future Enhancements
+# Future Enhancements
 
 - Barcode Scanner
 - QR Code Support
@@ -233,7 +238,7 @@ http://localhost:3000
 
 ---
 
-# 💡 Skills Demonstrated
+# Skills Demonstrated
 
 - Angular 17 Standalone Components
 - TypeScript
@@ -252,7 +257,7 @@ http://localhost:3000
 
 ---
 
-# 🎯 Learning Outcomes
+# Learning Outcomes
 
 This project helped strengthen practical experience in:
 
@@ -266,7 +271,7 @@ This project helped strengthen practical experience in:
 
 ---
 
-# 👨‍💻 Author
+#‍ Author
 
 **Azeem A**
 
@@ -277,7 +282,7 @@ https://github.com/Azeemaze
 
 ---
 
-# ⭐ Support
+# Support
 
 If you found this project useful, consider giving it a **⭐ Star** on GitHub.
 
