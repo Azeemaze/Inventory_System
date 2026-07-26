@@ -116,7 +116,7 @@ Inventory_System
 # Screenshots
 
 ```
-assets/screenshots/
+inventory-system/src/assets/screenshots/
 
 ---
 
