@@ -115,20 +115,8 @@ Inventory_System
 
 # Screenshots
 
-> Add screenshots inside the repository under:
-
 ```
 assets/screenshots/
-```
-
-Example:
-
-```
-assets/screenshots/login.png
-assets/screenshots/dashboard.png
-assets/screenshots/product-list.png
-assets/screenshots/add-product.png
-```
 
 ---
 
